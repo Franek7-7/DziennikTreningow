@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DziennikTreningow.Core/DziennikTreningow.Core.csproj" />
+    <Project Path="src/DziennikTreningow/DziennikTreningow.csproj" />
+  </Folder>
+</Solution>
