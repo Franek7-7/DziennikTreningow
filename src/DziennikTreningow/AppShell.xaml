@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:DziennikTreningow.Views"
+       x:Class="DziennikTreningow.AppShell">
+
+    <TabBar>
+        <ShellContent Title="Treningi"
+                      ContentTemplate="{DataTemplate views:WorkoutsPage}"
+                      Route="WorkoutsPage" />
+        <ShellContent Title="Dodaj"
+                      ContentTemplate="{DataTemplate views:WorkoutFormPage}"
+                      Route="WorkoutFormPage" />
+        <ShellContent Title="Statystyki"
+                      ContentTemplate="{DataTemplate views:StatsPage}"
+                      Route="StatsPage" />
+    </TabBar>
+</Shell>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:DziennikTreningow.Core.Models;assembly=DziennikTreningow.Core"
+             xmlns:views="clr-namespace:DziennikTreningow.Views"
+             x:Class="DziennikTreningow.Views.WorkoutDetailPage"
+             x:DataType="views:WorkoutDetailPage"
+             Title="Szczegóły treningu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Border StrokeShape="RoundRectangle 16"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Workout.WorkoutName}" FontSize="22" FontAttributes="Bold" />
+                    <Label Text="{Binding Workout.Date, StringFormat='Data: {0:dd.MM.yyyy}'}" TextColor="{StaticResource Gray500}" />
+                    <Label Text="{Binding Workout.Category, StringFormat='Kategoria: {0}'}" />
+
+                    <Label Text="Wykonane ćwiczenia:" FontAttributes="Bold" Margin="0,6,0,0" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Workout.Exercises}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ExerciseItem">
+                                <Border StrokeShape="RoundRectangle 10"
+                                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                        Padding="10">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Summary}" TextColor="{StaticResource Primary}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding Workout.Notes, StringFormat='Notatki: {0}'}"
+                           IsVisible="{Binding Workout.Notes, Converter={StaticResource StringNotEmptyConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Edytuj cały trening"
+                    Clicked="OnEditClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="46" />
+
+            <Button Text="Usuń trening"
+                    Clicked="OnDeleteClicked"
+                    BackgroundColor="#EF4444"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="46" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DziennikTreningow.Core.ViewModels;assembly=DziennikTreningow.Core"
+             x:Class="DziennikTreningow.Views.StatsPage"
+             x:DataType="vm:StatsViewModel"
+             Title="Statystyki i ustawienia">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="Podsumowanie treningów" FontSize="20" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeShape="RoundRectangle 14"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Liczba treningów" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding TotalWorkouts}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeShape="RoundRectangle 14"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Wszystkie serie" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding TotalSets}"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource Secondary}, Dark=#34D399}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeShape="RoundRectangle 14"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Ulubiona kategoria" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding FavoriteCategory}" FontSize="18" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeShape="RoundRectangle 14"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Seria dni (streak)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding CurrentStreakDays, StringFormat='{0} dni'}" FontSize="20" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 14"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Rekordowe ćwiczenie" FontSize="13" TextColor="{StaticResource Gray500}" />
+                    <Label Text="{Binding TopExercise}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Ustawienia" FontSize="20" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <Border StrokeShape="RoundRectangle 14"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Tryb ciemny" VerticalOptions="Center" FontSize="16" />
+                    <Switch Grid.Column="1" IsToggled="{Binding IsDarkMode}" />
+                </Grid>
+            </Border>
+
+            <Button Text="Wczytaj przykładowe dane"
+                    Command="{Binding LoadSampleDataCommand}"
+                    BackgroundColor="{StaticResource Secondary}"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="46" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

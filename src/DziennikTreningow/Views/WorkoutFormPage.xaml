@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DziennikTreningow.Core.ViewModels;assembly=DziennikTreningow.Core"
+             xmlns:models="clr-namespace:DziennikTreningow.Core.Models;assembly=DziennikTreningow.Core"
+             x:Class="DziennikTreningow.Views.WorkoutFormPage"
+             x:Name="FormPage"
+             x:DataType="vm:WorkoutFormViewModel"
+             Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="Nazwa treningu" FontAttributes="Bold" />
+            <Entry Placeholder="np. Push, FBW, Nogi, Cardio" Text="{Binding WorkoutName}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="Kategoria" FontAttributes="Bold" />
+                    <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Data treningu" FontAttributes="Bold" />
+                    <DatePicker Date="{Binding Date}" Format="dd.MM.yyyy" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                <Label Text="Lista ćwiczeń" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="+ Dodaj ćwiczenie"
+                        Command="{Binding AddExerciseCommand}"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        Padding="12,8" />
+            </Grid>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercises}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ExerciseItem">
+                        <Border StrokeShape="RoundRectangle 12"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"
+                                Padding="12">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Entry Grid.Column="0"
+                                           Placeholder="Nazwa ćwiczenia (np. Przysiad)"
+                                           Text="{Binding Name}" />
+                                    <Button Grid.Column="1"
+                                            Text="✕"
+                                            Command="{Binding Source={x:Reference FormPage}, Path=BindingContext.RemoveExerciseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#EF4444"
+                                            TextColor="White"
+                                            WidthRequest="40"
+                                            HeightRequest="40"
+                                            CornerRadius="8"
+                                            Padding="0" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="Serie" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                        <Entry Keyboard="Numeric" Text="{Binding Sets}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="Powtórzenia" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                        <Entry Keyboard="Numeric" Text="{Binding Reps}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                        <Label Text="Ciężar (kg)" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                        <Entry Keyboard="Numeric" Text="{Binding WeightKg}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Notatki do treningu" FontAttributes="Bold" />
+            <Editor Placeholder="Opcjonalne uwagi..." Text="{Binding Notes}" HeightRequest="75" />
+
+            <Label Text="{Binding ValidationMessage}"
+                   TextColor="#EF4444"
+                   FontAttributes="Bold"
+                   IsVisible="{Binding ValidationMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+            <Button Text="Zapisz cały trening"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="48"
+                    Margin="0,4,0,16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
