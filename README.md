@@ -82,25 +82,26 @@ DziennikTreningow/
 * **Visual Studio 2026** lub wiersz poleceń `dotnet CLI`
 * System **Windows 10/11** lub emulator/urządzenie z systemem **Android**
 
-### Uruchomienie z wiersza poleceń (`cmd`)
+### Pobranie i uruchomienie z wiersza poleceń
 
-1. Przejdź do katalogu projektu:
-```cmd
-cd /d D:\VisualStudio2026_repos\DziennikTreningow
+1. Sklonuj repozytorium i przejdź do katalogu projektu:
+```bash
+git clone https://github.com/Franek7-7/DziennikTreningow.git
+cd DziennikTreningow
 
 ```
 
 
 2. Uruchom aplikację dla systemu Windows:
-```cmd
-dotnet run --project src\DziennikTreningow\DziennikTreningow.csproj -f net10.0-windows10.0.19041.0
+```bash
+dotnet run --project src/DziennikTreningow/DziennikTreningow.csproj -f net10.0-windows10.0.19041.0
 
 ```
 
 
 3. Budowanie dla platformy Android:
-```cmd
-dotnet build src\DziennikTreningow\DziennikTreningow.csproj -f net10.0-android
+```bash
+dotnet build src/DziennikTreningow/DziennikTreningow.csproj -f net10.0-android
 
 ```
 
@@ -112,9 +113,9 @@ dotnet build src\DziennikTreningow\DziennikTreningow.csproj -f net10.0-android
 
 Projekt `DziennikTreningow.Tests` zawiera testy jednostkowe weryfikujące dodawanie treningów wieloćwiczeniowych i dat przyszłych, walidację błędów formularza, filtrowanie po kategoriach oraz obliczanie statystyk.
 
-Aby uruchomić testy:
+Aby uruchomić testy z głównego katalogu repozytorium:
 
-```cmd
+```bash
 dotnet test
 
 ```
