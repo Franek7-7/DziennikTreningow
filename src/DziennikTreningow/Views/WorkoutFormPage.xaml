@@ -84,10 +84,19 @@
             <Label Text="Notatki do treningu" FontAttributes="Bold" />
             <Editor Placeholder="Opcjonalne uwagi..." Text="{Binding Notes}" HeightRequest="75" />
 
-            <Label Text="{Binding ValidationMessage}"
-                   TextColor="#EF4444"
-                   FontAttributes="Bold"
-                   IsVisible="{Binding ValidationMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+<Label Text="{Binding ValidationMessage}"
+       TextColor="#EF4444"
+       FontAttributes="Bold"
+       IsVisible="True">
+    <Label.Triggers>
+        <DataTrigger TargetType="Label" Binding="{Binding ValidationMessage}" Value="">
+            <Setter Property="IsVisible" Value="False" />
+        </DataTrigger>
+        <DataTrigger TargetType="Label" Binding="{Binding ValidationMessage}" Value="{x:Null}">
+            <Setter Property="IsVisible" Value="False" />
+        </DataTrigger>
+    </Label.Triggers>
+</Label>
 
             <Button Text="Zapisz cały trening"
                     Command="{Binding SaveCommand}"
