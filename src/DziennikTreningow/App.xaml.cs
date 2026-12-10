@@ -31,4 +31,13 @@ public partial class App : Application
             ForegroundColor = isDark ? Colors.White : Color.FromArgb("#0F172A")
         };
     }
+
+    public class StringNotEmptyConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+        => !string.IsNullOrWhiteSpace(value?.ToString());
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+        => throw new NotImplementedException();
+}
 }
